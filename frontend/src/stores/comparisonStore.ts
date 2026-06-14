@@ -9,8 +9,10 @@ export const useComparisonStore = defineStore('comparison', {
     async load() {
       this.plans = await db.comparisons.orderBy('createdAt').reverse().toArray();
       if (!this.plans.length) {
-        await this.createPlan('晨光木色', 'seed-board', [DecorStyle.Nordic, DecorStyle.Japanese]);
-        await this.createPlan('克制都市', 'seed-board', [DecorStyle.Modern, DecorStyle.Minimalist]);
+        const boards = await db.moodboards.orderBy('createdAt').reverse().toArray();
+        const firstBoardId = boards.length ? boards[0].id : 'seed-board';
+        await this.createPlan('晨光木色', firstBoardId, [DecorStyle.Nordic, DecorStyle.Japanese]);
+        await this.createPlan('克制都市', firstBoardId, [DecorStyle.Modern, DecorStyle.Minimalist]);
       }
     },
     async createPlan(name: string, moodBoardId: string, styleTags: DecorStyle[]) {

@@ -18,4 +18,10 @@ export enum RoomType {
   Entrance = 'Entrance'
 }
 
+export enum TodoPriority {
+  High = 'High',
+  Medium = 'Medium',
+  Low = 'Low'
+}
+
 export type ThemeMode = 'light' | 'dark';

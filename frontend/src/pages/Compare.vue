@@ -14,7 +14,13 @@
 import { onMounted } from 'vue';
 import ComparisonPanel from '../components/common/ComparisonPanel.vue';
 import { useComparisonStore } from '../stores/comparisonStore';
+import { useMoodboardStore } from '../stores/moodboardStore';
 
 const store = useComparisonStore();
-onMounted(() => store.load());
+const boards = useMoodboardStore();
+
+onMounted(async () => {
+  await boards.load();
+  await store.load();
+});
 </script>
